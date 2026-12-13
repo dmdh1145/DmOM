@@ -1,0 +1,121 @@
+<UserControl x:Class="DmOM.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization"
+             xmlns:controls="clr-namespace:DmOM.App.Controls">
+    <controls:FadeScrollViewer VerticalScrollBarVisibility="Auto" Padding="30,26,30,30">
+        <StackPanel>
+            <TextBlock Text="{l:T 设置}" Style="{StaticResource Text.Title}" Margin="0,0,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T 外观}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <RadioButton Content="{l:T 深色}" IsChecked="{Binding IsDarkTheme, Mode=TwoWay}" Margin="0,0,18,0" />
+                        <RadioButton Content="{l:T 浅色}" IsChecked="{Binding IsLightTheme, Mode=TwoWay}" />
+                    </StackPanel>
+                    <ListBox Style="{StaticResource Swatch.ListBox}" SelectedValue="{Binding Accent, Mode=TwoWay}"
+                             SelectedValuePath="Tag" HorizontalAlignment="Left">
+                        <ListBoxItem Tag="green"><Border Width="22" Height="22" CornerRadius="2" Background="#3FB68B" /></ListBoxItem>
+                        <ListBoxItem Tag="blue"><Border Width="22" Height="22" CornerRadius="2" Background="#4C9EE8" /></ListBoxItem>
+                        <ListBoxItem Tag="purple"><Border Width="22" Height="22" CornerRadius="2" Background="#A98BF0" /></ListBoxItem>
+                        <ListBoxItem Tag="amber"><Border Width="22" Height="22" CornerRadius="2" Background="#D9A441" /></ListBoxItem>
+                        <ListBoxItem Tag="red"><Border Width="22" Height="22" CornerRadius="2" Background="#E06C68" /></ListBoxItem>
+                        <ListBoxItem Tag="cyan"><Border Width="22" Height="22" CornerRadius="2" Background="#4FC1C8" /></ListBoxItem>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <TextBlock Text="{l:T 语言}" Style="{StaticResource Text.Muted}" Width="64" VerticalAlignment="Center" />
+                        <RadioButton GroupName="UiLang" Style="{StaticResource Segment.Option}" Content="{l:T 使用系统语言}"
+                                     IsChecked="{Binding LanguageOption, Converter={StaticResource LangToBool}, ConverterParameter=system, Mode=TwoWay}" />
+                        <RadioButton GroupName="UiLang" Style="{StaticResource Segment.Option}" Content="简体中文"
+                                     IsChecked="{Binding LanguageOption, Converter={StaticResource LangToBool}, ConverterParameter=zh, Mode=TwoWay}" />
+                        <RadioButton GroupName="UiLang" Style="{StaticResource Segment.Option}" Content="English"
+                                     IsChecked="{Binding LanguageOption, Converter={StaticResource LangToBool}, ConverterParameter=en, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border><Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 身份}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding IdentityDirInput, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="{l:T 浏览}" Command="{Binding BrowseIdentityCommand}" Margin="8,0,0,0" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 网络}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="{l:T 'Web 端口'}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding WebPort, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="{l:T 控制端口}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding ControlPort, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{l:T 健康检查超时（秒）}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding HealthTimeout, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <TextBlock Text="{l:T 代理}" Style="{StaticResource Text.Muted}" Width="64" VerticalAlignment="Center" />
+                        <RadioButton GroupName="TorProxy" Style="{StaticResource Segment.Option}" Content="{l:T 系统代理}"
+                                     IsChecked="{Binding TorProxyMode, Converter={StaticResource LangToBool}, ConverterParameter=system, Mode=TwoWay}" />
+                        <RadioButton GroupName="TorProxy" Style="{StaticResource Segment.Option}" Content="{l:T 手动}"
+                                     IsChecked="{Binding TorProxyMode, Converter={StaticResource LangToBool}, ConverterParameter=manual, Mode=TwoWay}" />
+                        <RadioButton GroupName="TorProxy" Style="{StaticResource Segment.Option}" Content="{l:T 直连}"
+                                     IsChecked="{Binding TorProxyMode, Converter={StaticResource LangToBool}, ConverterParameter=none, Mode=TwoWay}" />
+                    </StackPanel>
+                    <TextBlock Text="{l:T '手动代理地址（SOCKS5，IPv4:端口）'}" Style="{StaticResource Text.Muted}" Margin="0,12,0,6" />
+                    <TextBox Text="{Binding TorSocksProxy, UpdateSourceTrigger=PropertyChanged}" Width="220" HorizontalAlignment="Left"
+                             IsEnabled="{Binding ManualProxyEnabled}" />
+
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock Text="{l:T '反向代理目标（留空 = 静态站；例 127.0.0.1:3111）'}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                        <TextBox Text="{Binding WebProxyTarget, UpdateSourceTrigger=PropertyChanged}" Width="260" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 站点服务（可选）}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <TextBlock Text="{l:T '可执行文件（如 node.exe）'}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                    <TextBox Text="{Binding SiteExecutablePath, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{l:T 启动参数}" Style="{StaticResource Text.Muted}" Margin="0,12,0,6" />
+                    <TextBox Text="{Binding SiteArguments, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{l:T 工作目录}" Style="{StaticResource Text.Muted}" Margin="0,12,0,6" />
+                    <TextBox Text="{Binding SiteWorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{l:T 启动超时（秒）}" Style="{StaticResource Text.Muted}" Margin="0,12,0,6" />
+                    <TextBox Text="{Binding SiteStartupTimeout, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" />
+                    <TextBlock Text="{l:T '设置了反向代理目标时，DmOM 会在启动服务时同步拉起该进程，停止/退出时一并结束。'}"
+                               Style="{StaticResource Text.Muted}" Margin="0,12,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 关闭行为}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <CheckBox Content="{l:T 关闭时最小化到托盘}" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
+                    <CheckBox Content="{l:T 开机启动后自动开启服务}" IsChecked="{Binding AutoStartServices, Mode=TwoWay}" Margin="0,10,0,0" />
+                    <CheckBox Content="{l:T 启动时最小化到托盘（后台运行）}" IsChecked="{Binding StartMinimized, Mode=TwoWay}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <Button Content="{l:T 保存}" Style="{StaticResource Button.Primary}" Command="{Binding SaveSettingsCommand}" Width="96" />
+            </StackPanel>
+        </StackPanel>
+    </controls:FadeScrollViewer>
+</UserControl>

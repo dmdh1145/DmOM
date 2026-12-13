@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization">
+
+    <!-- DmOM dark palette: gray-blue base (#16161D) with a cool blue accent. -->
+    <Color x:Key="Color.WindowBg">#16161D</Color>
+    <Color x:Key="Color.PanelBg">#1B1C24</Color>
+    <Color x:Key="Color.InsetBg">#111218</Color>
+    <Color x:Key="Color.Border">#262834</Color>
+    <Color x:Key="Color.BorderStrong">#343748</Color>
+    <Color x:Key="Color.Text">#E6E8F0</Color>
+    <Color x:Key="Color.TextMuted">#9AA0B4</Color>
+    <Color x:Key="Color.TextFaint">#6A7086</Color>
+    <Color x:Key="Color.Accent">#5B8DEF</Color>
+    <Color x:Key="Color.AccentDim">#223052</Color>
+    <Color x:Key="Color.Ok">#3FB68B</Color>
+    <Color x:Key="Color.Warn">#D9A441</Color>
+    <Color x:Key="Color.Err">#E06C68</Color>
+    <Color x:Key="Color.Hover">#20222E</Color>
+    <Color x:Key="Color.Selected">#252838</Color>
+    <Color x:Key="Color.AccentText">#0B1020</Color>
+
+    <SolidColorBrush x:Key="Brush.ScrollThumb" Color="#5CFFFFFF" />
+    <SolidColorBrush x:Key="Brush.ScrollThumbHover" Color="#99FFFFFF" />
+    <LinearGradientBrush x:Key="Brush.FadeTop" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF16161D" Offset="0" />
+        <GradientStop Color="#0016161D" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.FadeBottom" StartPoint="0,1" EndPoint="0,0">
+        <GradientStop Color="#FF16161D" Offset="0" />
+        <GradientStop Color="#0016161D" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="Brush.WindowBg" Color="{StaticResource Color.WindowBg}" />
+    <SolidColorBrush x:Key="Brush.PanelBg" Color="{StaticResource Color.PanelBg}" />
+    <SolidColorBrush x:Key="Brush.InsetBg" Color="{StaticResource Color.InsetBg}" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.BorderStrong}" />
+    <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Text}" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.TextMuted}" />
+    <SolidColorBrush x:Key="Brush.TextFaint" Color="{StaticResource Color.TextFaint}" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AccentDim" Color="{StaticResource Color.AccentDim}" />
+    <SolidColorBrush x:Key="Brush.Ok" Color="{StaticResource Color.Ok}" />
+    <SolidColorBrush x:Key="Brush.Warn" Color="{StaticResource Color.Warn}" />
+    <SolidColorBrush x:Key="Brush.Err" Color="{StaticResource Color.Err}" />
+    <SolidColorBrush x:Key="Brush.Hover" Color="{StaticResource Color.Hover}" />
+    <SolidColorBrush x:Key="Brush.Selected" Color="{StaticResource Color.Selected}" />
+    <SolidColorBrush x:Key="Brush.AccentText" Color="{StaticResource Color.AccentText}" />
+</ResourceDictionary>

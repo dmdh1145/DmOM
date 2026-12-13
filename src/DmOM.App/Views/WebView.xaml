@@ -1,0 +1,48 @@
+<UserControl x:Class="DmOM.App.Views.WebView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization"
+             xmlns:controls="clr-namespace:DmOM.App.Controls">
+    <controls:FadeScrollViewer VerticalScrollBarVisibility="Auto" Padding="30,26,30,30">
+        <StackPanel>
+            <TextBlock Text="Web" Style="{StaticResource Text.Title}" Margin="0,0,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T 可执行文件}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding CaddyPath, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="{l:T 浏览}" Command="{Binding BrowseCaddyCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <TextBlock Text="{l:T 监听端口}" Style="{StaticResource Text.Kicker}" Margin="0,16,0,6" />
+                    <TextBox Text="{Binding WebPort, UpdateSourceTrigger=PropertyChanged}" Width="140" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 站点}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <RadioButton Content="{l:T 内置站点}" IsChecked="{Binding UseBuiltinSite, Mode=TwoWay}" Margin="0,0,0,4" />
+                    <RadioButton Content="{l:T 外部目录}" IsChecked="{Binding UseExternalSite, Mode=TwoWay}" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding ExternalSiteRoot, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding UseExternalSite}" />
+                        <Button Grid.Column="1" Content="{l:T 选择}" Command="{Binding BrowseSiteCommand}"
+                                Margin="8,0,0,0" IsEnabled="{Binding UseExternalSite}" />
+                    </Grid>
+                    <TextBlock Text="{Binding SiteRootDisplay}" Style="{StaticResource Text.Mono}" Margin="0,10,0,0"
+                               FontSize="11" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </controls:FadeScrollViewer>
+</UserControl>

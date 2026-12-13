@@ -1,0 +1,87 @@
+<UserControl x:Class="DmOM.App.Views.IdentityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization"
+             xmlns:controls="clr-namespace:DmOM.App.Controls">
+    <controls:FadeScrollViewer VerticalScrollBarVisibility="Auto" Padding="30,26,30,30">
+        <StackPanel>
+            <TextBlock Text="{l:T 'Onion 身份'}" Style="{StaticResource Text.Title}" Margin="0,0,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Text="{l:T 地址}" Style="{StaticResource Text.Kicker}" />
+                        <Border HorizontalAlignment="Right" CornerRadius="2" Padding="8,2" BorderThickness="1"
+                                BorderBrush="{DynamicResource Brush.Border}">
+                            <TextBlock Text="{Binding IdentityStatus}" FontSize="11">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IdentityPhase}" Value="ok">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IdentityPhase}" Value="err">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Border>
+                    </Grid>
+                    <TextBlock Text="{Binding Hostname}" Style="{StaticResource Text.Mono}" FontSize="14"
+                               TextWrapping="Wrap" Margin="0,10,0,14" />
+                    <TextBlock Text="{Binding IdentityChecks}" Style="{StaticResource Text.Mono}" FontSize="11"
+                               Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,16" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{l:T 公钥指纹}" Style="{StaticResource Text.Muted}" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Fingerprint}" Style="{StaticResource Text.Mono}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{l:T 公钥}" Style="{StaticResource Text.Muted}" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding PublicKeyHex}" Style="{StaticResource Text.Mono}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{l:T 目录}" Style="{StaticResource Text.Muted}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding IdentityDirectory}" Style="{StaticResource Text.Mono}" FontSize="11" TextWrapping="Wrap" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 操作}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{l:T 导入}" Command="{Binding ImportIdentityCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 备份}" Command="{Binding BackupIdentityCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 重新验证}" Command="{Binding VerifyIdentityCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T '查看 ACL'}" Command="{Binding InspectAclCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 打开目录}" Command="{Binding OpenIdentityFolderCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Text="{l:T 导入位置}" Style="{StaticResource Text.Kicker}" Margin="0,16,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding IdentityRoot, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="{l:T 浏览}" Command="{Binding BrowseIdentityCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <TextBlock Text="ACL" Style="{StaticResource Text.Kicker}" Margin="0,16,0,6" />
+                    <TextBox Text="{Binding IdentityAclText, Mode=OneWay}" IsReadOnly="True" Height="92"
+                             FontFamily="Consolas" FontSize="11" VerticalScrollBarVisibility="Auto"
+                             TextWrapping="NoWrap" AcceptsReturn="True" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </controls:FadeScrollViewer>
+</UserControl>

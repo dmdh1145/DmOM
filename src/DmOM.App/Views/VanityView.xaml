@@ -1,0 +1,172 @@
+<UserControl x:Class="DmOM.App.Views.VanityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization"
+             xmlns:controls="clr-namespace:DmOM.App.Controls">
+    <controls:FadeScrollViewer VerticalScrollBarVisibility="Auto" Padding="30,26,30,30">
+        <StackPanel>
+            <TextBlock Text="{l:T 地址}" Style="{StaticResource Text.Title}" Margin="0,0,0,20" />
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T 挖掘配置}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding MinerPath, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="{l:T 浏览}" Command="{Binding BrowseMinerCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="{l:T 前缀（base32）}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding Prefix, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="{l:T 数量}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{l:T 线程}" Style="{StaticResource Text.Muted}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding Threads, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{l:T 输出目录}" Style="{StaticResource Text.Muted}" Margin="0,14,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding OutputDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" Content="{l:T 浏览}" Command="{Binding BrowseOutputCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Content="{l:T 开始挖掘}" Style="{StaticResource Button.Primary}" Command="{Binding StartCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 停止}" Command="{Binding StopCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 重新扫描}" Command="{Binding RescanCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 进度}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <ProgressBar Value="{Binding ProbabilityPercent, Mode=OneWay}" Maximum="100">
+                        <ProgressBar.Style>
+                            <Style TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ProgressBar.Style>
+                    </ProgressBar>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{l:T 完成概率}" Style="{StaticResource Text.Kicker}" />
+                            <TextBlock Text="{Binding ProbabilityPercent, StringFormat={}{0}%}" Style="{StaticResource Text.Mono}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{l:T 速度}" Style="{StaticResource Text.Kicker}" />
+                            <TextBlock Text="{Binding SpeedText}" Style="{StaticResource Text.Mono}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{l:T 已尝试}" Style="{StaticResource Text.Kicker}" />
+                            <TextBlock Text="{Binding TriedText}" Style="{StaticResource Text.Mono}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="3">
+                            <TextBlock Text="{l:T 命中}" Style="{StaticResource Text.Kicker}" />
+                            <TextBlock Text="{Binding FoundText}" Style="{StaticResource Text.Mono}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="{l:T '用时 / ETA'}" Style="{StaticResource Text.Kicker}" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding ElapsedText}" Style="{StaticResource Text.Mono}" Margin="0,0,8,0" />
+                                <TextBlock Text="{Binding EtaText}" Style="{StaticResource Text.Mono}"
+                                           Foreground="{DynamicResource Brush.TextMuted}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding StatusText}" Margin="0,12,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Muted}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 已生成地址}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <Border CornerRadius="6" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" ClipToBounds="True" Height="260">
+                        <ListView ItemsSource="{Binding Keys}" SelectedItem="{Binding Selected, Mode=TwoWay}" BorderThickness="0">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="{l:T 地址}" Width="560">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Address}" Style="{StaticResource Text.Mono}" FontSize="11" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{l:T 状态}" Width="90">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding StatusText}" FontSize="11">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Phase}" Value="ok">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Phase}" Value="err">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{l:T 创建时间}" Width="110" DisplayMemberBinding="{Binding CreatedText}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Content="{l:T 复制地址}" Command="{Binding CopyCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 打开目录}" Command="{Binding OpenCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 设为当前身份}" Command="{Binding UseCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </controls:FadeScrollViewer>
+</UserControl>

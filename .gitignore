@@ -1,0 +1,32 @@
+## 构建产物
+bin/
+obj/
+dist/
+*.user
+.vs/
+
+## 运行时数据（绝不入库）
+*.onion
+hostname
+hs_ed25519_public_key
+hs_ed25519_secret_key
+**/runtime/
+*.log
+*.jsonl
+settings.json
+
+## 临时
+docs/tor-listing.html
+docs/tor1604.html
+docs/*.zip
+docs/*.tar.gz
+docs/*.asc
+## 站点示例与第三方二进制（发行包内单独提供）
+sites/
+tools/mkp224o/
+node_modules/
+.next/
+*.zip
+docs/tmp-*
+docs/shot-scroll-test*.png
+docs/tmp-*.png

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DmOM.App/DmOM.App.csproj" />
+    <Project Path="src/DmOM.Core/DmOM.Core.csproj" />
+    <Project Path="src/DmOM.Infrastructure/DmOM.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DmOM.Tests/DmOM.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DmOM.E2E/DmOM.E2E.csproj" />
+  </Folder>
+</Solution>

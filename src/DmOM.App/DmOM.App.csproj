@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DmOM</AssemblyName>
+    <RootNamespace>DmOM.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\DmOM.ico</ApplicationIcon>
+    <Product>DmOM - DmDh Onion Manager</Product>
+    <AssemblyTitle>DmOM - DmDh Onion Manager</AssemblyTitle>
+    <Version>2.5.1</Version>
+    <FileVersion>2.5.1.0</FileVersion>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\tools\mkp224o\**\*" Link="tools\mkp224o\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\DmOM.ico" />
+    <ProjectReference Include="..\DmOM.Core\DmOM.Core.csproj" />
+    <ProjectReference Include="..\DmOM.Infrastructure\DmOM.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

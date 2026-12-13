@@ -1,0 +1,133 @@
+<UserControl x:Class="DmOM.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:DmOM.Core.Localization"
+             xmlns:controls="clr-namespace:DmOM.App.Controls">
+    <controls:FadeScrollViewer VerticalScrollBarVisibility="Auto" Padding="30,26,30,30">
+        <StackPanel>
+            <TextBlock Text="{l:T 仪表盘}" Style="{StaticResource Text.Title}" Margin="0,0,0,20" />
+
+            <UniformGrid Rows="1" Columns="4">
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="TOR" Style="{StaticResource Text.Kicker}" />
+                        <TextBlock Text="{Binding BootstrapPercentText}" FontSize="26" FontWeight="SemiBold" Margin="0,8,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TorPhase}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding TorPhase}" Value="warn">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Warn}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding TorPhase}" Value="err">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="WEB" Style="{StaticResource Text.Kicker}" />
+                        <TextBlock Text="{Binding WebStateText}" FontSize="26" FontWeight="SemiBold" Margin="0,8,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding WebPhase}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding WebPhase}" Value="warn">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Warn}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding WebPhase}" Value="err">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 身份}" Style="{StaticResource Text.Kicker}" />
+                        <TextBlock Text="{Binding IdentityStatus}" FontSize="26" FontWeight="SemiBold" Margin="0,8,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IdentityPhase}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Ok}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IdentityPhase}" Value="err">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T 运行时长}" Style="{StaticResource Text.Kicker}" />
+                        <TextBlock Text="{Binding UptimeText}" FontFamily="Consolas" FontSize="24" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 'ONION 地址'}" Style="{StaticResource Text.Kicker}" />
+                    <TextBlock Text="{Binding Hostname}" Style="{StaticResource Text.Mono}" FontSize="14"
+                               TextWrapping="Wrap" Margin="0,10,0,16" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{l:T 复制地址}" Command="{Binding CopyAddressCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T '在 Tor 浏览器中打开'}" Command="{Binding OpenOnionCommand}" Margin="0,0,8,0" />
+                        <Button Content="{l:T 打开身份目录}" Command="{Binding OpenIdentityFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T 服务流程}" Style="{StaticResource Text.Kicker}" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding Steps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="•">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextFaint}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Ok}" Value="False">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Err}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12.5" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Detail}" Style="{StaticResource Text.Muted}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </controls:FadeScrollViewer>
+</UserControl>
