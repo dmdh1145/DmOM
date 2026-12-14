@@ -14,8 +14,8 @@
     <ApplicationIcon>Assets\DmOM.ico</ApplicationIcon>
     <Product>DmOM - DmDh Onion Manager</Product>
     <AssemblyTitle>DmOM - DmDh Onion Manager</AssemblyTitle>
-    <Version>2.5.1</Version>
-    <FileVersion>2.5.1.0</FileVersion>
+    <Version>2.6.0</Version>
+    <FileVersion>2.6.0.0</FileVersion>
     <InvariantGlobalization>false</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
